@@ -1,0 +1,54 @@
+@host = http://localhost:8002
+
+### Me (requires Bearer token from Auth Service)
+GET {{host}}/api/users/me/
+Authorization: Bearer <ACCESS_TOKEN>
+
+### Update Me
+PUT {{host}}/api/users/me/
+Authorization: Bearer <ACCESS_TOKEN>
+Content-Type: application/json
+
+{
+  "first_name": "John",
+  "last_name": "Doe",
+  "timezone": "Asia/Kolkata"
+}
+
+### Roles
+GET {{host}}/api/users/roles/
+Authorization: Bearer <ACCESS_TOKEN>
+
+### Create Workspace
+POST {{host}}/api/users/workspaces/
+Authorization: Bearer <ACCESS_TOKEN>
+Content-Type: application/json
+
+{
+  "name": "Engineering Workspace",
+  "slug": "engineering-workspace"
+}
+
+### List Workspaces
+GET {{host}}/api/users/workspaces/
+Authorization: Bearer <ACCESS_TOKEN>
+
+### Add Workspace Member
+POST {{host}}/api/users/workspaces/1/members/
+Authorization: Bearer <ACCESS_TOKEN>
+Content-Type: application/json
+
+{
+  "profile_auth_user_id": 2,
+  "role": 1,
+  "status": "invited"
+}
+
+### Update Membership Status
+PATCH {{host}}/api/users/memberships/1/
+Authorization: Bearer <ACCESS_TOKEN>
+Content-Type: application/json
+
+{
+  "status": "active"
+}

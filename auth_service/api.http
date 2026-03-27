@@ -1,0 +1,115 @@
+@host = http://localhost:8001
+@contentType = application/json
+
+### 1. Register a New User
+POST {{host}}/api/auth/register/
+Content-Type: {{contentType}}
+
+{
+  "email": "john.doe@example.com",
+  "first_name": "John",
+  "last_name": "Doe",
+  "password": "SecurePassword123!",
+  "password_confirm": "SecurePassword123!"
+}
+
+### 2. Register Another User for Testing
+POST {{host}}/api/auth/register/
+Content-Type: {{contentType}}
+
+{
+  "email": "jane.smith@example.com",
+  "first_name": "Jane",
+  "last_name": "Smith",
+  "password": "SecurePassword123!",
+  "password_confirm": "SecurePassword123!"
+}
+
+### 3. Login with Valid Credentials
+POST {{host}}/api/auth/login/
+Content-Type: {{contentType}}
+
+{
+  "email": "john.doe@example.com",
+  "password": "SecurePassword123!"
+}
+
+### 4. Login with Invalid Password
+POST {{host}}/api/auth/login/
+Content-Type: {{contentType}}
+
+{
+  "email": "john.doe@example.com",
+  "password": "WrongPassword"
+}
+
+### 5. Verify Token (Use access token from login response)
+POST {{host}}/api/auth/token/verify/
+Content-Type: {{contentType}}
+
+{
+  "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNjc0NzQwNzE5LCJpYXQiOjE2NzQ3NDA0MTksImp0aSI6IjM1OTg3N2FkMTk3ZDQ3ZjZiMjc3ZjVkNDg5ZGFkMTM1IiwidXNlcl9pZCI6MX0.uYPn3YqLK3p5v6zXsNuVq3YjYqVqmPqXqQqQqQqQq1s"
+}
+
+### 6. Get Current User Profile (Requires valid token)
+# Replace the token with a valid access token from login response
+GET {{host}}/api/auth/me/
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNjc0NzQwNzE5LCJpYXQiOjE2NzQ3NDA0MTksImp0aSI6IjM1OTg3N2FkMTk3ZDQ3ZjZiMjc3ZjVkNDg5ZGFkMTM1IiwidXNlcl9pZCI6MX0.uYPn3YqLK3p5v6zXsNuVq3YjYqVqmPqXqQqQqQqQq1s
+
+### 7. Update User Profile (Requires valid token)
+PUT {{host}}/api/auth/me/
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNjc0NzQwNzE5LCJpYXQiOjE2NzQ3NDA0MTksImp0aSI6IjM1OTg3N2FkMTk3ZDQ3ZjZiMjc3ZjVkNDg5ZGFkMTM1IiwidXNlcl9pZCI6MX0.uYPn3YqLK3p5v6zXsNuVq3YjYqVqmPqXqQqQqQqQq1s
+Content-Type: {{contentType}}
+
+{
+  "first_name": "Jonathan",
+  "last_name": "Doe"
+}
+
+### 8. Refresh Token (Use refresh token from login response)
+POST {{host}}/api/auth/token/refresh/
+Content-Type: {{contentType}}
+
+{
+  "refresh": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTY3NDgyNjgxOSwiaWF0IjoxNjc0NzQwNDE5LCJqdGkiOiIzNTk4Nzdhd2RzZDEwOTdmNjI3N2Y1ZDQ4OWRhZDEzNSIsInVzZXJfaWQiOjF9.uYPn3YqLK3p5v6zXsNuVq3YjYqVqmPqXqQqQqQqQq1s"
+}
+
+### 9. Attempt to Use Expired/Invalid Token
+GET {{host}}/api/auth/me/
+Authorization: Bearer invalid_token_here
+
+### 10. Try to Register with Duplicate Email
+POST {{host}}/api/auth/register/
+Content-Type: {{contentType}}
+
+{
+  "email": "john.doe@example.com",
+  "first_name": "Another",
+  "last_name": "User",
+  "password": "SecurePassword123!",
+  "password_confirm": "SecurePassword123!"
+}
+
+### 11. Try to Register with Mismatched Passwords
+POST {{host}}/api/auth/register/
+Content-Type: {{contentType}}
+
+{
+  "email": "test.user@example.com",
+  "first_name": "Test",
+  "last_name": "User",
+  "password": "SecurePassword123!",
+  "password_confirm": "DifferentPassword123!"
+}
+
+### 12. Try to Register with Weak Password
+POST {{host}}/api/auth/register/
+Content-Type: {{contentType}}
+
+{
+  "email": "weak.password@example.com",
+  "first_name": "Weak",
+  "last_name": "User",
+  "password": "weak",
+  "password_confirm": "weak"
+}
